@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213d">
+  <title>Iden | Pago NFC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <p class="brand-name">IDEN</p>
+        <p class="brand-tagline">Tecnología que conecta</p>
+      </div>
+      <div class="nfc-badge" aria-label="Pago mediante NFC">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8.6 7.2a6.8 6.8 0 0 1 0 9.6M11.4 4.4a10.7 10.7 0 0 1 0 15.2M5.7 10a2.8 2.8 0 0 1 0 4"/>
+        </svg>
+        NFC
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">Pago rápido y sin contacto</p>
+      <h1>Paga tu servicio<br>en segundos</h1>
+      <p class="intro">Ingresa el monto acordado y realiza el pago desde tu aplicación Yape.</p>
+    </section>
+
+    <section class="card" id="amount-step">
+      <div class="step-heading">
+        <span class="step-number">1</span>
+        <div>
+          <p class="step-label">Monto a pagar</p>
+          <p class="step-help">Promedio por servicio: S/ 50</p>
+        </div>
+      </div>
+
+      <label class="amount-box">
+        <span>S/</span>
+        <input id="amount" type="number" inputmode="decimal" min="1" max="500" step="0.10" value="50" aria-label="Monto a pagar">
+      </label>
+
+      <div class="quick-amounts" aria-label="Montos rápidos">
+        <button type="button" data-amount="30">S/ 30</button>
+        <button type="button" data-amount="50" class="selected">S/ 50</button>
+        <button type="button" data-amount="80">S/ 80</button>
+        <button type="button" data-amount="100">S/ 100</button>
+      </div>
+
+      <button class="primary-button" id="continue-button" type="button">
+        Continuar con Yape
+        <span aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="card payment-card hidden" id="payment-step" aria-live="polite">
+      <div class="step-heading">
+        <span class="step-number">2</span>
+        <div>
+          <p class="step-label">Escanea y paga</p>
+          <p class="step-help">Abre Yape y escanea este código</p>
+        </div>
+      </div>
+
+      <div class="payment-total">
+        <span>Total</span>
+        <strong id="payment-total">S/ 50.00</strong>
+      </div>
+
+      <div class="qr-frame">
+        <img src="assets/qr-yape-iden.png" alt="Código QR de Yape para pagar a Iden">
+      </div>
+
+      <div class="recipient">
+        <p>Verifica que el destinatario sea</p>
+        <strong>Aldo Samuel Mamani Ccama</strong>
+        <button id="copy-phone" type="button" data-phone="999085998">
+          Yape: 999 085 998 <span>Copiar</span>
+        </button>
+      </div>
+
+      <div class="operation">
+        <span>Código de pedido</span>
+        <strong id="order-code">IDEN-000000</strong>
+      </div>
+
+      <button class="primary-button yape-button" id="paid-button" type="button">
+        Ya realicé el pago
+      </button>
+      <button class="text-button" id="edit-button" type="button">Cambiar monto</button>
+    </section>
+
+    <section class="card status-card hidden" id="status-step" aria-live="polite">
+      <div class="status-icon">
+        <span></span>
+      </div>
+      <p class="eyebrow">Pago enviado</p>
+      <h2>Esperando confirmación</h2>
+      <p>Estamos vinculando tu pago de <strong id="status-total">S/ 50.00</strong> con el pedido <strong id="status-code">IDEN-000000</strong>.</p>
+      <div class="demo-notice">
+        <strong>Modo piloto</strong>
+        <span>La confirmación automática se activará al integrar una pasarela de pago con notificaciones web.</span>
+      </div>
+      <button class="secondary-button" id="restart-button" type="button">Realizar otro pago</button>
+    </section>
+
+    <footer>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3 5 6v5c0 4.6 2.8 8.3 7 10 4.2-1.7 7-5.4 7-10V6l-7-3Z"/>
+        <path d="m9.5 12 1.7 1.7 3.6-3.7"/>
+      </svg>
+      <span>Conexión segura · Iden no almacena tus claves de Yape</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
